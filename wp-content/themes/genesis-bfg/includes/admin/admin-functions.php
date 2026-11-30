@@ -43,6 +43,13 @@ function bfg_remove_rest_user_endpoints($endpoints) {
 }
 
 /**
+ * Disable the /random/ content redirect added in WordPress 7.2.
+ *
+ * @since 20261120
+ */
+add_filter( 'wp_enable_random_content_redirect', '__return_false' );
+
+/**
  * Convert JPEG images to AVIF for better compression. PNG and WebP conversion
  * is available below but disabled by default.
  *

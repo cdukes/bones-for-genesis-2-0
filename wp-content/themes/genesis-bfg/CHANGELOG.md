@@ -1,3 +1,6 @@
+## 20261120
+- Disable the `/random/` content redirect introduced in WordPress 7.2
+
 ## 20261110
 - Require PHP 8.5 and WordPress 6.9 in `style.css`
 - Add PHP 8.5 requirement to `composer.json`
