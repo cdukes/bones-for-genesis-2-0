@@ -4,7 +4,7 @@ const webpack = require(`webpack`),
 	MiniCssExtractPlugin = require(`mini-css-extract-plugin`),
 	RemoveEmptyScriptsPlugin = require(`webpack-remove-empty-scripts`);
 
-module.exports = (env, argv) => {
+module.exports = (_, argv) => {
 	const isProduction = argv.mode === `production`;
 
 	const styleLoaders = [
@@ -32,6 +32,7 @@ module.exports = (env, argv) => {
 			loader: `sass-loader`,
 			options: {
 				api: `modern`,
+				sourceMap: !isProduction,
 				sassOptions: {
 					loadPaths: [`node_modules`],
 					style: isProduction ? `compressed` : `expanded`,
@@ -43,10 +44,8 @@ module.exports = (env, argv) => {
 	const config = {
 		entry: {
 			scripts: `./js/scripts.js`,
-			admin: `./js/admin.js`,
-
-			'style-css': `./sass/style.scss`,
-			'admin-css': `./sass/admin.scss`,
+			admin: [`./js/admin.js`, `./sass/admin.scss`],
+			style: `./sass/style.scss`,
 		},
 		output: {
 			path: path.resolve(__dirname, `../build`),
@@ -69,21 +68,16 @@ module.exports = (env, argv) => {
 			maxAssetSize: 300000,
 			maxEntrypointSize: 300000,
 		},
-		devtool: isProduction ? `hidden-source-map` : `eval-cheap-module-source-map`,
+		devtool: isProduction ? false : `eval-cheap-module-source-map`,
 		plugins: [
 			new webpack.DefinePlugin({
-				__VUE_OPTIONS_API__: JSON.stringify(false),
 				__VUE_PROD_DEVTOOLS__: JSON.stringify(!isProduction),
 				__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(!isProduction),
 			}),
 			new VueLoaderPlugin(),
 			new RemoveEmptyScriptsPlugin(),
 			new MiniCssExtractPlugin({
-				filename: (pathData) => {
-					const slug = pathData.chunk.name.replace(`-css`, ``);
-
-					return isProduction ? `css/${slug}.min.css` : `css/${slug}.css`;
-				},
+				filename: isProduction ? `css/[name].min.css` : `css/[name].css`,
 			}),
 		],
 		module: {

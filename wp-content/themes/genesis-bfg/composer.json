@@ -1,6 +1,8 @@
 {
     "require": {
-        "php": ">=8.5",
-        "roave/security-advisories": "dev-master"
+        "php": ">=8.5"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "*"
     }
 }

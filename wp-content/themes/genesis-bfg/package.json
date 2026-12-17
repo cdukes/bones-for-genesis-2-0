@@ -1,5 +1,10 @@
 {
+	"name": "genesis-bfg",
+	"license": "GPL-3.0-or-later",
 	"private": true,
+	"browserslist": [
+		"defaults"
+	],
 	"devDependencies": {
 		"@eslint/js": "*",
 		"autoprefixer": "*",
@@ -29,17 +34,16 @@
 		"webpack-remove-empty-scripts": "*"
 	},
 	"scripts": {
-		"eslint": "eslint --cache -c config/eslint.config.js --fix",
-		"webpack-development": "webpack --config=config/webpack.config.js --mode=development",
+		"lint:js": "eslint --cache --fix .",
 		"webpack-production": "webpack --config=config/webpack.config.js --mode=production",
 		"svg-sprite": "svg-sprite --symbol --symbol-dest= --shape-id-generator=icon-%s --symbol-inline --symbol-sprite=icons.svg --shape-dim-width=100 --shape-dim-height=100 --shape-dim-precision=3 --svg-xmldecl=false --svg-doctype=false --svg-dimattrs=false --dest=build/svgs 'svgs/**/*.svg'",
-		"prettier": "prettier --config config/prettier.config.js --log-level silent --write 'sass/**/*.scss' 'js/**/*.{js,vue}' 'config/**/*.js'",
+		"prettier": "prettier --config prettier.config.js --log-level warn --write 'sass/**/*.scss' 'js/**/*.{js,vue}' 'config/**/*.js' 'eslint.config.js' 'prettier.config.js'",
 		"postcss-scss": "postcss 'sass/**/*.scss' --replace --config=config",
-		"build:webpack": "npm run prettier && npm run postcss-scss && npm run eslint && webpack --config=config/webpack.config.js --mode=production --",
+		"build:webpack": "npm run prettier && npm run postcss-scss && npm run lint:js && npm run webpack-production",
 		"build:images": "npm run svg-sprite",
-		"build:php": "php-cs-fixer fix --config=config/php_cs.php",
-		"build": "concurrently 'npm run build:webpack --' 'npm run build:images' 'npm run build:php'",
-		"watch:webpack": "npm run webpack-development",
+		"build:php": "vendor/bin/php-cs-fixer fix --config=config/php_cs.php",
+		"build": "concurrently --kill-others-on-fail 'npm run build:webpack' 'npm run build:images' 'npm run build:php'",
+		"watch:webpack": "webpack --config=config/webpack.config.js --mode=development",
 		"watch:svgs": "nodemon --watch svgs --exec 'npm run svg-sprite' --ext svg -q",
 		"watch": "concurrently 'npm:watch:*'"
 	}

@@ -3,7 +3,6 @@
 // See https://github.com/FriendsOfPHP/PHP-CS-Fixer for options
 
 $finder = PhpCsFixer\Finder::create()
-	->exclude('bower_components')
 	->exclude('node_modules')
 	->exclude('vendor')
 	->in(dirname(__DIR__));
@@ -13,6 +12,7 @@ $config = new PhpCsFixer\Config();
 return $config
 	->setUsingCache(true)
 	->setRiskyAllowed(true)
+	->setUnsupportedPhpVersionAllowed(true)
 	->setIndent("\t")
 	->setRules(
 		array(
@@ -142,7 +142,6 @@ return $config
 			'single_line_after_imports'    => true,
 
 			// Language Construct
-			'class_keyword_remove'          => true,
 			'combine_consecutive_issets'    => true,
 			'combine_consecutive_unsets'    => false,
 			'declare_equal_normalize'       => true,
@@ -152,11 +151,7 @@ return $config
 			'function_to_constant'          => true,
 			'is_null'                       => true,
 			'no_unset_on_property'          => true,
-			'single_space_around_construct' => array(
-				'constructs_followed_by_a_single_space' => array(
-					'abstract', 'as', 'attribute', 'break', 'case', 'catch', 'class', 'clone', 'comment', 'const', 'const_import', 'continue', 'do', 'echo', 'else', 'extends', 'final', 'finally', 'for', 'function', 'function_import', 'global', 'goto', 'implements', 'include', 'include_once', 'instanceof', 'insteadof', 'interface', 'match', 'named_argument', 'new', 'open_tag_with_echo', 'php_doc', 'php_open', 'print', 'private', 'protected', 'public', 'require', 'require_once', 'return', 'static', 'throw', 'trait', 'try', 'use', 'use_lambda', 'use_trait', 'var', 'yield', 'yield_from',
-				),
-			),
+			'single_space_around_construct' => true,
 
 			// List Notation
 			'list_syntax' => array('syntax' => 'long'),
@@ -232,6 +227,13 @@ return $config
 			'no_trailing_whitespace'            => true,
 			'no_whitespace_in_blank_line'       => true,
 			'single_blank_line_at_eof'          => true,
+
+			// PHPDoc
+			'no_superfluous_phpdoc_tags' => true,
+			'phpdoc_indent'              => true,
+			'phpdoc_order'               => true,
+			'phpdoc_separation'          => true,
+			'phpdoc_trim'                => true,
 		)
 	)
 	->setFinder($finder);

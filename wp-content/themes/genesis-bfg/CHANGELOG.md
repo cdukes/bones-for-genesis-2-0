@@ -1,3 +1,41 @@
+## 20261217
+- Disable separate core block assets and remove the global styles hoisting workaround
+- Disable emoji detection script/styles
+- Add disabled-by-default oEmbed discovery links/host script removal
+- Remove legacy head links and metadata (`rsd_link`, `wp_generator`, shortlinks)
+- Remove REST API discovery link and header
+- Fix Additional CSS customizer removal and remove site icon from the login screen
+- Remove admin bar avatar hiding
+- Remove password form override and style the core password form
+- Update README requirements
+- Use `wp_add_inline_script()` for `bfg_icons`
+- Add disabled-by-default filter to disable image auto-sizes
+- Remove `roave/security-advisories` from Composer dependencies
+- Clean up ESLint config rules and scope Node rules to config files
+- Remove deprecated `class_keyword_remove` fixer, add PHPDoc fixers, and simplify PHP-CS-Fixer config
+- Move Prettier config to project root and add `.prettierignore`
+- Let Prettier own quote style and remove conflicting Vue block spacing ESLint rule
+- Show Prettier errors during builds
+- Remove Vue Options API flag and unused webpack `env` parameter
+- Simplify webpack entry names and align output filenames
+- Add Sass source maps in development and disable production source maps
+- Add package metadata and `browserslist` defaults
+- Rename npm lint/watch scripts and harden build orchestration
+- Dequeue `wp-global-styles-placeholder` and remove footer `wp_enqueue_global_styles` hook
+- Re-register `jquery` without jQuery Migrate while keeping jQuery available
+- Flag Gravity Forms submissions containing marketing/SEO keywords in a textarea as spam
+- Remove obsolete `bfg_gallery_style()` and `get_the_content_more_link` filter
+- Remove obsolete `bfg_user_contactmethods()` filter
+- Remove obsolete `bfg_cleanup_retrieve_password_message()` filter
+- Remove `secure_signon_cookie` filter
+- Remove `widget_text` shortcode filter
+- Remove `bfg_remove_admin_bar_inline_css()`
+- Let WordPress handle lazy loading for non-SVG images in `bfg_get_image()`
+- Block direct web access to `node_modules/`, `vendor/`, and `prettier.config.js`
+- Standardize `index.php` stubs and normalize theme file permissions
+- Install PHP-CS-Fixer as a Composer dev dependency and use the local binary
+- Move ESLint config to project root
+
 ## 20261120
 - Disable the `/random/` content redirect introduced in WordPress 7.2
 

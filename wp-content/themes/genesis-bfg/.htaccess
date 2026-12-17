@@ -1,8 +1,18 @@
 Options -Indexes
 
+# Block direct access to dependency directories.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^(?:node_modules|vendor)/ - [F,L]
+</IfModule>
+
 <Files ".*">
 	Require all denied
 </Files>
+
+<FilesMatch "\.config\.js$">
+	Require all denied
+</FilesMatch>
 
 <Files "*.json">
 	Require all denied

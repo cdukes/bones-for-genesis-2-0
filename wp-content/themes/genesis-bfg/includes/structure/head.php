@@ -4,6 +4,62 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Load core block styles as a single combined stylesheet.
+ *
+ * @since 20261217
+ */
+add_filter( 'should_load_separate_core_block_assets', '__return_false' );
+add_filter( 'should_load_block_assets_on_demand', '__return_false' );
+
+/**
+ * Disable auto-sizes for lazy-loaded images. Disabled by default.
+ *
+ * @since 20261217
+ */
+// add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
+
+/**
+ * Disable the emoji detection script, styles, and feed/email handling.
+ *
+ * @since 20261217
+ */
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'embed_head', 'print_emoji_detection_script' );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+remove_action( 'enqueue_embed_scripts', 'wp_enqueue_emoji_styles' );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+
+/**
+ * Disable oEmbed discovery links and host script. Disabled by default.
+ *
+ * @since 20261217
+ */
+// remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 4 );
+// remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+// remove_action( 'wp_head', 'wp_oembed_add_host_js' );
+
+/**
+ * Remove legacy head links and metadata.
+ *
+ * @since 20261217
+ */
+remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'wp_generator' );
+remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+
+/**
+ * Remove the REST API discovery link and header.
+ *
+ * @since 20261217
+ */
+remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+
+/**
  * Prevent other sites from embedding this one in an iFrame, and prevents MIME type spoofing.
  *
  * @since 2.3.56
@@ -135,7 +191,7 @@ function bfg_load_assets() {
 
 	// Remove jQuery Migrate while keeping jQuery available
 	wp_deregister_script( 'jquery' );
-	// wp_register_script( 'jquery', false, array('jquery-core'), null, true );
+	wp_register_script( 'jquery', false, array('jquery-core'), null, true );
 
 	// Deregister wp-a11y (loaded by Gravity Forms)
 	// wp_deregister_script( 'wp-a11y' );
@@ -160,12 +216,14 @@ function bfg_load_assets() {
 		$stylesheet_dir . $src
 	);
 
-	wp_localize_script(
+	wp_add_inline_script(
 		'bfg',
-		'bfg_icons',
-		array(
-			'src' => $icon_src,
-		)
+		'var bfg_icons = ' . wp_json_encode(
+			array(
+				'src' => $icon_src,
+			)
+		) . ';',
+		'before'
 	);
 }
 
@@ -183,7 +241,7 @@ function bfg_pre_load_favicon() {
 }
 
 /**
- * Remove the site icon customizer field, and the Additional CSS customizer field.
+ * Remove the site icon and Additional CSS customizer controls.
  *
  * @since 20200420
  */
@@ -191,7 +249,10 @@ add_action( 'customize_register', 'bfg_remove_site_icon_customizer', 20, 1 );
 function bfg_remove_site_icon_customizer($wp_customize) {
 
 	$wp_customize->remove_control( 'site_icon' );
-	$wp_customize->remove_setting( 'custom_css' );
+	$wp_customize->remove_setting( 'site_icon' );
+	$wp_customize->remove_control( 'custom_css' );
+	$wp_customize->remove_section( 'custom_css' );
+	$wp_customize->remove_setting( 'custom_css[' . get_stylesheet() . ']' );
 }
 
 /**
@@ -200,6 +261,7 @@ function bfg_remove_site_icon_customizer($wp_customize) {
  * @since 20200420
  */
 remove_action( 'wp_head', 'wp_site_icon', 99 );
+remove_action( 'login_head', 'wp_site_icon', 99 );
 
 /**
  * Remove the site icon admin <head> display.

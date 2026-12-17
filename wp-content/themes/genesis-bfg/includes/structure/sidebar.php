@@ -19,13 +19,6 @@ if ( !defined( 'ABSPATH' ) ) {
 // remove_action( 'genesis_sidebar_alt', 'genesis_do_sidebar_alt' );
 
 /**
- * Allow shortcodes in text widgets.
- *
- * @since 2.0.0
- */
-add_filter( 'widget_text', 'do_shortcode' );
-
-/**
  * Remove 'Recent Comments' widget injected styles.
  *
  * @since 1.x

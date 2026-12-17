@@ -13,6 +13,8 @@ module.exports = [
 		languageOptions: {
 			globals: {
 				...globals.browser,
+				bfg_icons: `readonly`,
+				wp: `readonly`,
 			},
 		},
 		plugins: {
@@ -77,26 +79,17 @@ module.exports = [
 			'no-lone-blocks': `error`,
 			'no-lonely-if': `error`,
 			'no-loop-func': `error`,
-			'no-mixed-requires': `error`,
 			'no-multi-assign': `error`,
 			'no-multi-str': `error`,
 			'no-negated-condition': `error`,
 			'no-nested-ternary': `error`,
 			'no-new-func': `error`,
 			'no-new-object': `error`,
-			'no-new-require': `error`,
 			'no-new-wrappers': `error`,
 			'no-octal-escape': `error`,
 			'no-param-reassign': `error`,
-			'no-path-concat': `error`,
-			'no-process-env': `error`,
-			'no-process-exit': `error`,
 			'no-proto': `error`,
 			'no-prototype-builtins': `off`,
-			'no-restricted-globals': `error`,
-			'no-restricted-imports': `error`,
-			'no-restricted-modules': `error`,
-			'no-restricted-properties': `error`,
 			'no-return-assign': `error`,
 			'no-return-await': `error`,
 			'no-script-url': `error`,
@@ -124,7 +117,6 @@ module.exports = [
 			'no-warning-comments': `error`,
 			'object-shorthand': `error`,
 			'operator-assignment': `error`,
-			'padding-line-between-statements': `error`,
 			'prefer-arrow-callback': `error`,
 			'prefer-const': `error`,
 			'prefer-destructuring': [
@@ -147,7 +139,6 @@ module.exports = [
 			'simple-import-sort/imports': `error`,
 			'simple-import-sort/exports': `error`,
 			'spaced-comment': `error`,
-			strict: [`error`, `safe`],
 			'symbol-description': `error`,
 			'unicode-bom': `error`,
 			'vars-on-top': `error`,
@@ -169,11 +160,9 @@ module.exports = [
 			'vue/no-irregular-whitespace': `error`,
 			'vue/no-mutating-props': `off`,
 			'vue/no-reserved-component-names': `error`,
-			'vue/no-restricted-syntax': `error`,
 			'vue/no-static-inline-styles': `error`,
 			'vue/no-unsupported-features': `error`,
 			'vue/no-v-html': `off`,
-			'vue/padding-line-between-blocks': [`error`, `always`],
 			'vue/prop-name-casing': [`error`, `snake_case`],
 			'vue/require-direct-export': `error`,
 			'vue/static-class-names-order': `error`,
@@ -183,20 +172,22 @@ module.exports = [
 			yoda: [`error`, `never`],
 		},
 	},
-	// Disables every rule above that fights config/prettier.config.js (indent, semi, spacing,
+	// Disables every rule above that fights prettier.config.js (indent, semi, spacing,
 	// etc.) - Prettier is the formatter, ESLint is left to correctness/best-practices.
 	eslintConfigPrettier,
 	{
-		rules: {
-			quotes: [`error`, `backtick`],
-		},
-	},
-	{
-		files: [`config/**/*.js`],
+		files: [`config/**/*.js`, `eslint.config.js`, `prettier.config.js`],
 		languageOptions: {
 			globals: {
 				...globals.node,
 			},
+		},
+		rules: {
+			'no-mixed-requires': `error`,
+			'no-new-require': `error`,
+			'no-path-concat': `error`,
+			'no-process-env': `error`,
+			'no-process-exit': `error`,
 		},
 	},
 ];

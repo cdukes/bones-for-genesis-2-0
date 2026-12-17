@@ -94,12 +94,12 @@ function bfg_get_image($image_id, $width, $height, $crop = false, $atts = array(
 		return '';
 	}
 
-	// Default to lazy loading
-	if ( !isset( $atts['loading'] ) ) {
-		$atts['loading'] = 'lazy';
-	}
-
 	if ( $mime_type === 'image/svg+xml' ) {
+		// The SVG markup is built manually, so default to lazy loading here.
+		if ( !isset( $atts['loading'] ) ) {
+			$atts['loading'] = 'lazy';
+		}
+
 		$alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 
 		if ( empty( $width ) && empty( $height ) ) {

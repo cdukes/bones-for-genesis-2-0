@@ -13,8 +13,6 @@ if ( !defined( 'ABSPATH' ) ) {
 class BFG_Custom_Page extends BFG_Abstract_Page_Template {
 	/**
 	 * The current page's post ID.
-	 *
-	 * @var int
 	 */
 	protected int $post_id;
 

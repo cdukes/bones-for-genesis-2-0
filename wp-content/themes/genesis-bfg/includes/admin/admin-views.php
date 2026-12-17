@@ -11,49 +11,6 @@ if ( !defined( 'ABSPATH' ) ) {
 add_theme_support( 'admin-bar', array('callback' => '__return_false') );
 
 /**
- * Remove the admin bar's inline CSS, printed separately via wp_admin_bar_header().
- *
- * @since 2.3.43
- */
-add_action( 'admin_bar_init', 'bfg_remove_admin_bar_inline_css' );
-function bfg_remove_admin_bar_inline_css() {
-
-	remove_action( 'wp_head', 'wp_admin_bar_header' );
-}
-
-/**
- * Hide the admin bar avatar by temporarily disabling avatars while other
- * priority-0 to priority-10 'admin_bar_menu' callbacks run (e.g. the account
- * menu built by wp_admin_bar_my_account_item()), then restoring them.
- *
- * See: https://gist.github.com/ocean90/1723233
- *
- * @since 2.3.43
- */
-
-/**
- * Temporarily disable avatars, ahead of bfg_restore_avatars() re-enabling them.
- *
- * @since 2.3.43
- */
-add_action( 'admin_bar_menu', 'bfg_hide_admin_bar_avatar', 0 );
-function bfg_hide_admin_bar_avatar() {
-
-	add_filter( 'pre_option_show_avatars', '__return_zero' );
-}
-
-/**
- * Re-enable avatars after bfg_hide_admin_bar_avatar() temporarily disabled them.
- *
- * @since 2.3.43
- */
-add_action( 'admin_bar_menu', 'bfg_restore_avatars', 10 );
-function bfg_restore_avatars() {
-
-	remove_filter( 'pre_option_show_avatars', '__return_zero' );
-}
-
-/**
  * Only show the admin bar to users who can at least use Posts.
  *
  * @since 2.0.0
@@ -236,24 +193,6 @@ function bfg_tinymce_buttons($buttons) {
 	$buttons[] = 'wp_page';                                                         // Post pagination
 
 	return $buttons;
-}
-
-/**
- * Updates the user profile contact method fields for today's popular sites.
- *
- * See: http://wpmu.org/shun-the-plugin-100-wordpress-code-snippets-from-across-the-net/
- *
- * @since 2.0.0
- */
-add_filter( 'user_contactmethods', 'bfg_user_contactmethods' );
-function bfg_user_contactmethods($fields) {
-
-	// $fields['facebook'] = 'Facebook';                                            // Add Facebook
-	// $fields['twitter'] = 'Twitter';                                              // Add Twitter
-	// $fields['linkedin'] = 'LinkedIn';                                            // Add LinkedIn
-	unset( $fields['aim'], $fields['yim'], $fields['jabber'] );                     // Remove AIM, Yahoo IM, and Jabber / Google Talk
-
-	return $fields;
 }
 
 /**

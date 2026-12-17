@@ -48,10 +48,13 @@ select {
 	text-overflow: ellipsis;
 }
 
-.search-form,
-.post-password-form {
+.search-form {
 	display: flex;
 	align-items: center;
+
+	input[type='search'] {
+		flex: 1 1 auto;
+	}
 
 	input[type='submit'] {
 		flex: 0 0 auto;
@@ -59,14 +62,26 @@ select {
 	}
 }
 
-.search-form {
-	input[type='search'] {
-		flex: 1 1 auto;
-	}
-}
-
 .post-password-form {
+	p:last-child {
+		display: flex;
+		align-items: center;
+	}
+
+	label {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: 0.25em;
+	}
+
 	input[type='password'] {
 		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	input[type='submit'] {
+		flex: 0 0 auto;
+		margin-left: 0.25em;
 	}
 }

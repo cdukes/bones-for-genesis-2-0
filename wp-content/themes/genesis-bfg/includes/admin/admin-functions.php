@@ -98,13 +98,6 @@ if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
 }
 
 /**
- * Force secure cookie.
- *
- * @since 20170608
- */
-add_filter( 'secure_signon_cookie', '__return_true' );
-
-/**
  * Prevent non-SSL HTTP origins.
  *
  * @since 20180604

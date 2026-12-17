@@ -5,17 +5,6 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Remove the injected styles for the [gallery] shortcode.
- *
- * @since 1.x
- */
-add_filter( 'gallery_style', 'bfg_gallery_style' );
-function bfg_gallery_style($css) {
-
-	return preg_replace( "!<style type='text/css'>(.*?)</style>!s", '', $css );
-}
-
-/**
  * Allow pages to have excerpts.
  *
  * @since 2.2.5
@@ -50,7 +39,6 @@ function bfg_more_tag_excerpt_link() {
  * @since 2.0.16
  */
 add_filter( 'excerpt_more', 'bfg_truncated_excerpt_link' );
-add_filter( 'get_the_content_more_link', 'bfg_truncated_excerpt_link' );
 function bfg_truncated_excerpt_link() {
 
 	return '... <a class="more-link" href="' . esc_url( get_permalink() ) . '">' . __( 'Read more &rarr;', 'bfg' ) . '</a>';
@@ -123,22 +111,3 @@ add_filter( 'edit_post_link', '__return_false' );
  */
 // add_filter( 'get_the_author_genesis_author_box_single', '__return_false' );
 // add_filter( 'get_the_author_genesis_author_box_archive', '__return_false' );
-
-/**
- * Adjust the default WP password protected form to support keeping the input and submit on the same line.
- *
- * @since 2.2.18
- */
-add_filter( 'the_password_form', 'bfg_password_form' );
-function bfg_password_form($post = 0) {
-
-	$post       = get_post( $post );
-	$label      = 'pwbox-' . ( empty( $post->ID ) ? wp_rand() : $post->ID );
-	$output     = '<form action="' . esc_url( site_url( 'wp-login.php?action=postpass', 'login_post' ) ) . '" class="post-password-form" method="post">';
-		$autofocus = is_singular() ? 'autofocus' : '';
-		$output .= '<input name="post_password" id="' . $label . '" type="password" spellcheck="false" size="20" placeholder="' . __( 'Password', 'bfg' ) . '" ' . $autofocus . '>';
-		$output .= '<input type="submit" name="' . __( 'Submit', 'bfg' ) . '" value="' . esc_attr__( 'Submit', 'bfg' ) . '">';
-	$output  .= '</form>';
-
-	return $output;
-}

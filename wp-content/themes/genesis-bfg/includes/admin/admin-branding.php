@@ -77,17 +77,6 @@ function bfg_wp_mail_from() {
 }
 
 /**
- * Remove the brackets from the retreive PW link, since they get hidden on HTML.
- *
- * @since 2.2.24
- */
-add_filter( 'retrieve_password_message', 'bfg_cleanup_retrieve_password_message' );
-function bfg_cleanup_retrieve_password_message($message) {
-
-	return preg_replace( '/<(.+?)>/', '$1', $message );
-}
-
-/**
  * Removes the WP icon from the admin bar.
  *
  * See: http://wp-snippets.com/remove-wordpress-logo-admin-bar/

@@ -130,7 +130,7 @@ function bfg_gform_after_save_form($form_meta, $is_new, $deleted_fields) {
 
 // add_filter( 'gform_entry_is_spam', 'bfg_gform_entry_is_spam', 10, 3 );
 /**
- * Flag Cyrillic submissions as spam.
+ * Flag submissions as spam when they contain Cyrillic characters or marketing/SEO keywords in a textarea.
  *
  * @since 20240313
  */
@@ -145,6 +145,55 @@ function bfg_gform_entry_is_spam($is_spam, $form, $entry) {
 			if ( preg_match( '/[\p{Cyrillic}]/u', $field_value ) ) {
 				return true;
 			}
+		}
+	}
+
+	$spam_keywords = array(
+		'seo',
+		'backlink',
+		'guest post',
+		'link building',
+		'link insertion',
+		'domain authority',
+		'search engine',
+		'first page of google',
+		'rank higher',
+		'digital marketing',
+		'social media marketing',
+		'content writing',
+		'copywriting',
+		'web design',
+		'web development',
+		'website redesign',
+		'app development',
+		'lead generation',
+		'email marketing',
+		'bulk email',
+		'cold email',
+		'conversion rate',
+		'sales funnel',
+		'advertise on your',
+		'sponsor',
+		'guest article',
+		'brand collaboration',
+		'influencer',
+	);
+
+	$spam_pattern = '/\b(?:' . implode( '|', array_map( 'preg_quote', $spam_keywords ) ) . ')/i';
+
+	foreach ( (array) rgar( $form, 'fields' ) as $field ) {
+		if ( $field->type !== 'textarea' ) {
+			continue;
+		}
+
+		$message = rgar( $entry, (string) $field->id );
+
+		if ( !is_string( $message ) || $message === '' ) {
+			continue;
+		}
+
+		if ( preg_match( $spam_pattern, $message ) ) {
+			return true;
 		}
 	}
 
